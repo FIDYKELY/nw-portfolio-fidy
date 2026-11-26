@@ -1,23 +1,23 @@
 <template>
-  <section id="projets" class="section work">
+  <section id="projets" class="section work theme-cream">
     <div class="page">
       <header class="section-head">
         <p class="node-label">
           <span class="node-label__node" aria-hidden="true" />
           <span class="node-label__wire" aria-hidden="true" />
           <span class="node-label__num">01</span>
-          <span>Projets</span>
+          <span class="node-label__text">Projets</span>
         </p>
-        <h2 class="section-title">Des projets en production, avec leurs captures et leur code</h2>
-        <p class="section-lead">
+        <h2 class="section-title" data-split>Des projets en production, avec leurs captures et leur code</h2>
+        <p class="section-lead" data-reveal>
           Chaque projet s'ouvre sur une étude de cas : ce qu'il fallait résoudre, comment c'est construit,
           et les écrans réels.
         </p>
       </header>
 
       <!-- projet principal -->
-      <article class="lead-case reveal">
-        <div class="lead-case__media">
+      <article class="lead-case">
+        <div class="lead-case__media" data-clip>
           <button type="button" class="frame" :aria-label="`Ouvrir l'étude de cas ${featured.name}`" @click="open(featured.slug)">
             <span class="frame__bar" aria-hidden="true">
               <span class="frame__dots"><i /><i /><i /></span>
@@ -36,7 +36,7 @@
           </button>
         </div>
 
-        <div class="lead-case__body">
+        <div class="lead-case__body" data-reveal>
           <p class="case-meta mono">
             <span>{{ featured.kind }}</span>
             <span class="case-meta__status"><span class="dot dot--live" aria-hidden="true" />{{ featured.status }}</span>
@@ -67,7 +67,7 @@
 
       <!-- autres projets -->
       <div class="case-grid">
-        <article v-for="p in others" :key="p.slug" class="case reveal">
+        <article v-for="p in others" :key="p.slug" class="case" data-reveal>
           <button type="button" class="case__media" :aria-label="`Ouvrir l'étude de cas ${p.name}`" @click="open(p.slug)">
             <img
               :src="small(p.cover.src)"
@@ -109,6 +109,7 @@
     </div>
 
     <CaseStudyDialog :slug="openSlug" @close="openSlug = null" />
+    <div ref="cursor" class="view-cursor" aria-hidden="true">Voir l'étude</div>
   </section>
 </template>
 
@@ -119,6 +120,42 @@ import { caseStudies } from '~/data/case-studies'
 const featured = caseStudies[0]
 const others = caseStudies.slice(1)
 const openSlug = ref<string | null>(null)
+const cursor = ref<HTMLElement | null>(null)
+
+// a laterite badge follows the pointer over project images (desktop only)
+onMounted(async () => {
+  const el = cursor.value
+  const section = el?.closest('section')
+  if (!el || !section) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+  let detach = () => {}
+  onUnmounted(() => detach())
+  const { gsap } = await import('gsap')
+  gsap.set(el, { xPercent: -50, yPercent: -50, scale: 0 })
+  const xTo = gsap.quickTo(el, 'x', { duration: 0.45, ease: 'power3.out' })
+  const yTo = gsap.quickTo(el, 'y', { duration: 0.45, ease: 'power3.out' })
+  let shown = false
+  const onMove = (e: PointerEvent) => {
+    xTo(e.clientX)
+    yTo(e.clientY)
+    const over = !!(e.target as HTMLElement).closest('.frame, .case__media')
+    if (over !== shown) {
+      shown = over
+      gsap.to(el, { scale: over ? 1 : 0, duration: 0.45, ease: over ? 'back.out(1.8)' : 'power3.out' })
+    }
+  }
+  const onLeave = () => {
+    shown = false
+    gsap.to(el, { scale: 0, duration: 0.3 })
+  }
+  section.addEventListener('pointermove', onMove)
+  section.addEventListener('pointerleave', onLeave)
+  detach = () => {
+    section.removeEventListener('pointermove', onMove)
+    section.removeEventListener('pointerleave', onLeave)
+  }
+})
 
 const small = (src: string) => src.replace(/\.webp$/, '-800.webp')
 const tiny = (src: string) => src.replace(/\.webp$/, '-480.webp')
@@ -129,6 +166,25 @@ function open(slug: string) {
 </script>
 
 <style scoped>
+.view-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: var(--laterite);
+  color: #fbf0e2;
+  font-size: 14px;
+  font-weight: 500;
+  pointer-events: none;
+  transform: scale(0);
+  will-change: transform;
+}
+
 .lead-case {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -146,13 +202,12 @@ function open(slug: string) {
   overflow: hidden;
   background: var(--card);
   cursor: pointer;
-  box-shadow: 0 24px 48px -28px rgba(31, 27, 22, 0.35);
+  box-shadow: 0 40px 80px -40px rgba(27, 19, 16, 0.55);
   transition: border-color var(--t-fast) var(--ease), transform 300ms var(--ease);
 }
 
 .frame:hover {
-  border-color: rgba(31, 27, 22, 0.3);
-  transform: translateY(-2px);
+  border-color: var(--ink-3);
 }
 
 .frame__bar {

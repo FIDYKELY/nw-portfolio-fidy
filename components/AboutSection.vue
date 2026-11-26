@@ -1,14 +1,14 @@
 <template>
-  <section id="parcours" class="section about">
+  <section id="parcours" class="section about theme-cream">
     <div class="page">
       <header class="section-head">
         <p class="node-label">
           <span class="node-label__node" aria-hidden="true" />
           <span class="node-label__wire" aria-hidden="true" />
           <span class="node-label__num">03</span>
-          <span>Parcours</span>
+          <span class="node-label__text">Parcours</span>
         </p>
-        <h2 class="section-title">Développeur web, passé par les données de l'IA</h2>
+        <h2 class="section-title" data-split>Développeur web, passé par les données de l'IA</h2>
       </header>
 
       <div class="about__grid">
@@ -46,7 +46,8 @@
         </div>
 
         <ol class="timeline">
-          <li v-for="(x, i) in experiences" :key="x.company" class="timeline__item reveal">
+          <li class="timeline__spine" data-spine aria-hidden="true" />
+          <li v-for="(x, i) in experiences" :key="x.company" class="timeline__item" data-reveal>
             <span class="timeline__node" :class="{ 'is-first': i === 0 }" aria-hidden="true" />
             <p class="timeline__period mono">{{ x.period }}</p>
             <h3 class="timeline__role">{{ x.title }}</h3>
@@ -145,7 +146,8 @@ const photo = '/img/graduate-800.webp'
   position: relative;
 }
 
-.timeline::before {
+.timeline::before,
+.timeline__spine {
   content: '';
   position: absolute;
   left: 4.5px;
@@ -153,6 +155,13 @@ const photo = '/img/graduate-800.webp'
   bottom: 8px;
   width: 1px;
   background: var(--line-strong);
+}
+
+.timeline__spine {
+  width: 2px;
+  left: 4px;
+  background: var(--accent);
+  transform-origin: top center;
 }
 
 .timeline__item {

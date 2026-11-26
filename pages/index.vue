@@ -1,6 +1,7 @@
 <template>
   <div>
     <HeroSection />
+    <ScrollBand />
     <WorkSection />
     <ServicesSection />
     <AboutSection />
@@ -10,5 +11,5 @@
 </template>
 
 <script setup lang="ts">
-useReveal()
+useMotion()
 </script>

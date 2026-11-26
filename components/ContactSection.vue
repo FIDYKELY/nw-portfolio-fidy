@@ -1,15 +1,15 @@
 <template>
-  <section id="contact" class="section contact">
+  <section id="contact" class="section contact theme-laterite">
     <div class="page contact__grid">
       <div class="contact__intro">
         <p class="node-label">
           <span class="node-label__node" aria-hidden="true" />
           <span class="node-label__wire" aria-hidden="true" />
           <span class="node-label__num">05</span>
-          <span>Contact</span>
+          <span class="node-label__text">Contact</span>
         </p>
-        <h2 class="section-title">Un projet, une mission ou un poste à pourvoir ?</h2>
-        <p class="section-lead">
+        <h2 class="section-title" data-split>Un projet, une mission ou un poste à pourvoir ?</h2>
+        <p class="section-lead" data-reveal>
           Écrivez-moi en quelques lignes ce que vous cherchez. Je réponds sous 24 h, en semaine.
         </p>
 
@@ -214,7 +214,7 @@ async function submitForm(e: Event) {
 
 .field input:hover,
 .field textarea:hover {
-  border-color: rgba(31, 27, 22, 0.3);
+  border-color: var(--ink-3);
 }
 
 .field input:focus-visible,
@@ -300,11 +300,12 @@ async function submitForm(e: Event) {
 }
 
 .form__feedback.is-ok {
-  color: var(--ok);
+  color: var(--ink);
 }
 
 .form__feedback.is-err {
-  color: var(--accent-ink);
+  color: var(--ink);
+  font-weight: 500;
 }
 
 @media (max-width: 960px) {

@@ -1,22 +1,22 @@
 <template>
-  <section id="services" class="section services">
+  <section id="services" class="section services theme-night">
     <div class="page">
       <header class="section-head">
         <p class="node-label">
           <span class="node-label__node" aria-hidden="true" />
           <span class="node-label__wire" aria-hidden="true" />
           <span class="node-label__num">02</span>
-          <span>Services</span>
+          <span class="node-label__text">Services</span>
         </p>
-        <h2 class="section-title">Ce que je peux faire pour vous</h2>
-        <p class="section-lead">
+        <h2 class="section-title" data-split>Ce que je peux faire pour vous</h2>
+        <p class="section-lead" data-reveal>
           Trois types de missions, souvent combinées : le site ou l'application, puis l'automatisation
           qui supprime le travail manuel autour.
         </p>
       </header>
 
       <div class="offers">
-        <article v-for="s in services" :key="s.num" class="offer reveal">
+        <article v-for="s in services" :key="s.num" class="offer" data-reveal>
           <p class="offer__num mono">{{ s.num }}</p>
           <h3 class="offer__title">{{ s.title }}</h3>
           <p class="offer__body">{{ s.body }}</p>
@@ -29,7 +29,7 @@
         </article>
       </div>
 
-      <div class="method reveal">
+      <div class="method" data-reveal>
         <h3 class="method__title">Comment se passe une mission</h3>
         <ol class="method__steps">
           <li v-for="(step, i) in processSteps" :key="step.title" class="method__step">
@@ -40,12 +40,12 @@
         </ol>
       </div>
 
-      <div class="cta-band reveal">
+      <div class="cta-band" data-reveal>
         <div>
           <p class="cta-band__title">Un site à construire ou une tâche à automatiser ?</p>
           <p class="cta-band__sub">Décrivez-moi votre besoin, je vous réponds sous 24 h.</p>
         </div>
-        <a href="#contact" class="btn btn--primary">
+        <a href="#contact" class="btn btn--primary" data-magnetic>
           Démarrer un projet
           <ArrowRight :size="16" :stroke-width="1.5" aria-hidden="true" />
         </a>
@@ -174,35 +174,39 @@ import { services, processSteps } from '~/data/portfolio'
   gap: 24px;
   flex-wrap: wrap;
   margin-top: 80px;
-  padding: 32px;
-  border-radius: var(--r-lg);
-  background: var(--night);
-  color: var(--night-ink);
+  padding: 40px;
+  border-radius: var(--r-xl);
+  background: var(--laterite);
+  color: #fbf0e2;
 }
 
 .cta-band__title {
-  font-size: 22px;
+  font-size: clamp(24px, 2.6vw, 32px);
   font-weight: 500;
-  letter-spacing: -0.015em;
-  margin-bottom: 4px;
+  letter-spacing: -0.025em;
+  margin-bottom: 6px;
 }
 
 .cta-band__sub {
-  color: var(--night-ink-2);
-  font-size: 15px;
+  color: #fbe6d2;
+  font-size: 16px;
 }
 
 .cta-band .btn--primary {
-  background: var(--night-ink);
-  color: var(--night);
+  background: #fbf0e2;
+  color: var(--laterite);
+}
+
+.cta-band .btn--primary::before {
+  background: var(--night);
 }
 
 .cta-band .btn--primary:hover {
-  background: #fff;
+  color: #fbf0e2;
 }
 
 .cta-band .btn:focus-visible {
-  outline-color: var(--accent-night);
+  outline-color: #fbf0e2;
 }
 
 @media (max-width: 960px) {

@@ -1,5 +1,5 @@
 <template>
-  <header class="nav" :class="{ 'nav--scrolled': scrolled }">
+  <header class="nav theme-night" :class="{ 'nav--scrolled': scrolled }">
     <div class="page nav__inner">
       <a href="#top" class="nav__brand" @click="menuOpen = false">
         <span class="nav__mark" aria-hidden="true">
@@ -24,7 +24,7 @@
         </a>
       </nav>
 
-      <a href="#contact" class="btn btn--primary btn--sm nav__cta">Me contacter</a>
+      <a href="#contact" class="btn btn--primary btn--sm nav__cta" data-magnetic>Me contacter</a>
 
       <button
         type="button"
@@ -79,14 +79,14 @@ onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
 
-  const sections = items
-    .map((i) => document.getElementById(i.id))
+  const sections = ['top', ...items.map((i) => i.id)]
+    .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => !!el)
 
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) active.value = entry.target.id
+        if (entry.isIntersecting) active.value = entry.target.id === 'top' ? '' : entry.target.id
       }
     },
     { rootMargin: '-45% 0px -50% 0px' },
@@ -108,11 +108,13 @@ onMounted(() => {
 
 <style scoped>
 .nav {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
   height: var(--nav-h);
-  background: rgba(247, 244, 238, 0.86);
+  background: rgba(21, 16, 13, 0.92);
   backdrop-filter: saturate(1.2) blur(12px);
   -webkit-backdrop-filter: saturate(1.2) blur(12px);
   border-bottom: 1px solid transparent;

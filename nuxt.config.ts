@@ -10,7 +10,6 @@ export default defineNuxtConfig({
   },
 
   css: [
-    '@fontsource-variable/instrument-sans/wght.css',
     '@fontsource/jetbrains-mono/latin-400.css',
     '@fontsource/jetbrains-mono/latin-500.css',
     '~/assets/styles/portfolio.css',
@@ -24,6 +23,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/': { prerender: true },
     '/img/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+    '/fonts/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
   },
 
   app: {
@@ -32,12 +32,13 @@ export default defineNuxtConfig({
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
       link: [
+        { rel: 'preload', href: '/fonts/bricolage-latin.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
         { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
         { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
         { rel: 'canonical', href: `${SITE_URL}/` },
       ],
       meta: [
-        { name: 'theme-color', content: '#f7f4ee' },
+        { name: 'theme-color', content: '#15100d' },
         { name: 'google-site-verification', content: 'mL53Meb8ZfFm43sHYA36eqaivvJJ84sH8KJbWMqHlhI' },
       ],
     },

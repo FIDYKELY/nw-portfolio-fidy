@@ -155,7 +155,7 @@ function onBackdrop(e: MouseEvent) {
 }
 
 .cs::backdrop {
-  background: rgba(28, 25, 21, 0.55);
+  background: rgba(15, 11, 9, 0.7);
 }
 
 .cs[open] {
@@ -178,7 +178,7 @@ function onBackdrop(e: MouseEvent) {
   justify-content: space-between;
   gap: 24px;
   padding: 24px 32px 20px;
-  background: rgba(247, 244, 238, 0.94);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);

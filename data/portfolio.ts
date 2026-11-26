@@ -15,11 +15,11 @@ export const socialLinks = [
 ]
 
 /** Faits vérifiables, tirés des projets et du parcours. */
-export const facts = [
-  { value: '100+', label: 'champs remplis par robot sur France-Visas, pour chaque demande Visalog' },
-  { value: '2', label: 'plateformes que j\'ai construites et qui tournent en production' },
-  { value: '4', label: 'expériences : 3 postes en entreprise et 2 ans en freelance' },
-  { value: 'Bac+5', label: 'Master 2 MIAGE à l\'E.S.M.I.A, promotion 2025' },
+export const facts: { count?: number; value?: string; suffix?: string; label: string }[] = [
+  { count: 100, suffix: '+', label: 'champs remplis par robot sur France-Visas, pour chaque demande Visalog' },
+  { count: 2, label: "plateformes que j'ai construites et qui tournent en production" },
+  { count: 4, label: 'expériences : 3 postes en entreprise et 2 ans en freelance' },
+  { value: 'Bac+5', label: "Master 2 MIAGE à l'E.S.M.I.A, promotion 2025" },
 ]
 
 export const services = [

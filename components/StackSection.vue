@@ -1,14 +1,14 @@
 <template>
-  <section id="competences" class="section stack">
+  <section id="competences" class="section stack theme-night">
     <div class="page stack__grid">
       <header class="section-head stack__head">
         <p class="node-label">
           <span class="node-label__node" aria-hidden="true" />
           <span class="node-label__wire" aria-hidden="true" />
           <span class="node-label__num">04</span>
-          <span>Compétences</span>
+          <span class="node-label__text">Compétences</span>
         </p>
-        <h2 class="section-title">Les outils que j'utilise au quotidien</h2>
+        <h2 class="section-title" data-split>Les outils que j'utilise au quotidien</h2>
       </header>
 
       <dl class="stack__list">
