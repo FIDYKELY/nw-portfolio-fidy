@@ -1,5 +1,5 @@
 <template>
-  <section id="parcours" class="section about theme-cream">
+  <section id="parcours" class="section about theme-light">
     <div class="page">
       <header class="section-head">
         <p class="node-label">

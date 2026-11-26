@@ -1,5 +1,5 @@
 <template>
-  <section id="projets" class="section work theme-cream">
+  <section id="projets" class="section work theme-light">
     <div class="page">
       <header class="section-head">
         <p class="node-label">
@@ -122,7 +122,7 @@ const others = caseStudies.slice(1)
 const openSlug = ref<string | null>(null)
 const cursor = ref<HTMLElement | null>(null)
 
-// a laterite badge follows the pointer over project images (desktop only)
+// a blue badge follows the pointer over project images (desktop only)
 onMounted(async () => {
   const el = cursor.value
   const section = el?.closest('section')
@@ -176,8 +176,8 @@ function open(slug: string) {
   width: 112px;
   height: 112px;
   border-radius: 50%;
-  background: var(--laterite);
-  color: #fbf0e2;
+  background: var(--blue);
+  color: #ffffff;
   font-size: 14px;
   font-weight: 500;
   pointer-events: none;
@@ -202,7 +202,7 @@ function open(slug: string) {
   overflow: hidden;
   background: var(--card);
   cursor: pointer;
-  box-shadow: 0 40px 80px -40px rgba(27, 19, 16, 0.55);
+  box-shadow: 0 40px 80px -40px rgba(5, 10, 25, 0.5);
   transition: border-color var(--t-fast) var(--ease), transform 300ms var(--ease);
 }
 

@@ -1,5 +1,5 @@
 <template>
-  <section id="competences" class="section stack theme-night">
+  <section id="competences" class="section stack theme-dark">
     <div class="page stack__grid">
       <header class="section-head stack__head">
         <p class="node-label">

@@ -1,20 +1,11 @@
 <template>
-  <section id="top" class="hero theme-night">
-    <svg class="hero__topo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-parallax="0.18">
-      <path
-        v-for="(p, i) in topoPaths"
-        :key="i"
-        :d="p.d"
-        pathLength="1"
-        class="hero__topo-line"
-        :class="{ 'is-major': p.major }"
-        :style="{ animationDelay: `${200 + i * 70}ms` }"
-      />
-    </svg>
+  <section id="top" class="hero theme-dark">
+    <div class="hero__depth" aria-hidden="true" />
+    <HeroParticles />
 
     <div class="page hero__grid">
       <div class="hero__copy">
-        <p class="hero__kicker intro intro--solid" style="--d: 0ms">
+        <p class="hero__kicker glass intro intro--solid" style="--d: 0ms">
           <span class="hero__dot" aria-hidden="true" />
           Disponible pour des missions freelance et un poste en CDI
         </p>
@@ -36,7 +27,7 @@
             Voir les projets
             <ArrowDown :size="16" :stroke-width="1.5" aria-hidden="true" />
           </a>
-          <a href="#contact" class="btn btn--secondary" data-magnetic>Me contacter</a>
+          <a href="#contact" class="btn btn--secondary btn--glass glass" data-magnetic>Me contacter</a>
         </div>
       </div>
 
@@ -59,7 +50,6 @@
 <script setup lang="ts">
 import { ArrowDown } from 'lucide-vue-next'
 import { facts } from '~/data/portfolio'
-import { topoPaths } from '~/data/topo'
 
 // counters tick up once, the first time the facts are on screen
 onMounted(() => {
@@ -104,35 +94,14 @@ onMounted(() => {
   justify-content: center;
 }
 
-/* courbes de niveau : la latérite des Hautes Terres, tracée au chargement */
-.hero__topo {
+/* depth: a faint blue light rising behind the portrait, so the black is never flat */
+.hero__depth {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
-}
-
-.hero__topo-line {
-  fill: none;
-  stroke: var(--laterite);
-  stroke-width: 1;
-  stroke-opacity: 0.2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  vector-effect: non-scaling-stroke;
-  animation: topo-draw 2.4s var(--ease-io) forwards;
-}
-
-.hero__topo-line.is-major {
-  stroke-opacity: 0.38;
-  stroke-width: 1.25;
-}
-
-@keyframes topo-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
+  background:
+    radial-gradient(60% 70% at 78% 40%, rgba(31, 92, 240, 0.22), transparent 70%),
+    radial-gradient(40% 50% at 10% 100%, rgba(94, 230, 255, 0.06), transparent 70%);
 }
 
 .hero__grid {
@@ -149,11 +118,9 @@ onMounted(() => {
   gap: 10px;
   margin-bottom: 32px;
   padding: 8px 14px 8px 12px;
-  border: 1px solid var(--line-strong);
   border-radius: 999px;
   font-size: 14px;
-  color: var(--ink-2);
-  background: rgba(21, 16, 13, 0.5);
+  color: var(--ink);
 }
 
 .hero__dot {
@@ -208,7 +175,7 @@ onMounted(() => {
 }
 
 .hero__accent {
-  color: var(--laterite-hi);
+  color: var(--blue-hi);
 }
 
 .hero__lead {
@@ -285,7 +252,7 @@ onMounted(() => {
 }
 
 .facts__suffix {
-  color: var(--laterite-hi);
+  color: var(--blue-hi);
 }
 
 .facts__label {
@@ -354,11 +321,6 @@ onMounted(() => {
   .intro {
     transform: none;
     opacity: 1;
-    animation: none;
-  }
-
-  .hero__topo-line {
-    stroke-dashoffset: 0;
     animation: none;
   }
 

@@ -48,14 +48,14 @@
         fetchpriority="high"
         decoding="async"
       />
-      <figcaption class="hp__caption mono">Antananarivo · UTC+3</figcaption>
+      <figcaption class="hp__caption glass mono">Antananarivo · UTC+3</figcaption>
     </figure>
 
     <ul class="hp__chips">
       <li
         v-for="(s, i) in skills"
         :key="s.label"
-        class="hp__chip"
+        class="hp__chip glass"
         :style="{ '--x': `${(s.x / W) * 100}%`, '--y': `${(s.y / H) * 100}%`, animationDelay: `${980 + i * 90}ms` }"
         :data-depth="s.depth"
       >
@@ -75,12 +75,12 @@ const H = 640
 
 // x/y: chip centre, tx/ty: where its wire plugs into the portrait
 const skills = [
-  { label: 'Vue · Nuxt', icon: Code2, x: 84, y: 120, tx: 168, ty: 214, depth: 14 },
-  { label: 'WordPress', icon: Layout, x: 64, y: 336, tx: 152, ty: 340, depth: 10 },
-  { label: 'Node.js · API', icon: Server, x: 100, y: 548, tx: 176, ty: 486, depth: 16 },
-  { label: 'n8n', icon: Workflow, x: 528, y: 108, tx: 432, ty: 214, depth: 12 },
-  { label: 'Puppeteer', icon: MousePointerClick, x: 540, y: 330, tx: 448, ty: 340, depth: 18 },
-  { label: 'OpenAI', icon: ScanText, x: 516, y: 560, tx: 424, ty: 486, depth: 10 },
+  { label: 'Vue · Nuxt', icon: Code2, x: 114, y: 120, tx: 168, ty: 214, depth: 14 },
+  { label: 'WordPress', icon: Layout, x: 98, y: 336, tx: 152, ty: 340, depth: 10 },
+  { label: 'Node.js · API', icon: Server, x: 128, y: 548, tx: 176, ty: 486, depth: 16 },
+  { label: 'n8n', icon: Workflow, x: 500, y: 108, tx: 432, ty: 214, depth: 12 },
+  { label: 'Puppeteer', icon: MousePointerClick, x: 504, y: 330, tx: 448, ty: 340, depth: 18 },
+  { label: 'OpenAI', icon: ScanText, x: 488, y: 560, tx: 424, ty: 486, depth: 10 },
 ]
 
 function wire(s: (typeof skills)[number]) {
@@ -164,7 +164,7 @@ onMounted(async () => {
 }
 
 .hp__port {
-  fill: var(--laterite);
+  fill: var(--blue);
   stroke: var(--paper);
   stroke-width: 2;
   opacity: 0;
@@ -174,7 +174,7 @@ onMounted(async () => {
 }
 
 .hp__signal {
-  fill: var(--ochre);
+  fill: var(--cyan);
   opacity: 0;
   animation: show 1ms 2s forwards;
 }
@@ -195,7 +195,7 @@ onMounted(async () => {
   margin: 0;
   border-radius: 999px 999px 24px 24px;
   overflow: hidden;
-  background: var(--laterite-deep);
+  background: var(--blue-deep);
   clip-path: inset(100% 0 0 0 round 999px 999px 24px 24px);
   animation: frame-reveal 1.2s var(--ease) 150ms forwards;
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
@@ -226,7 +226,7 @@ onMounted(async () => {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(21, 16, 13, 0.7), transparent 38%);
+  background: linear-gradient(to top, rgba(7, 9, 15, 0.7), transparent 38%);
 }
 
 .hp__caption {
@@ -238,6 +238,8 @@ onMounted(async () => {
   white-space: nowrap;
   font-size: 12px;
   color: var(--night-ink);
+  padding: 8px 14px;
+  border-radius: 999px;
 }
 
 .hp__chips {
@@ -256,8 +258,6 @@ onMounted(async () => {
   height: 40px;
   padding: 0 16px 0 12px;
   border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--paper-2);
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
@@ -270,12 +270,11 @@ onMounted(async () => {
 }
 
 .hp__chip svg {
-  color: var(--laterite-hi);
+  color: var(--blue-hi);
 }
 
 .hp__chip:hover {
-  border-color: var(--laterite-hi);
-  background: var(--raised);
+  border-color: rgba(122, 167, 255, 0.6);
 }
 
 @keyframes chip-in {

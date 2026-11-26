@@ -1,5 +1,5 @@
 <template>
-  <section id="contact" class="section contact theme-laterite">
+  <section id="contact" class="section contact theme-accent">
     <div class="page contact__grid">
       <div class="contact__intro">
         <p class="node-label">

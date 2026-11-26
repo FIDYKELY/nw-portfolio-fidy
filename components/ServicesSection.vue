@@ -1,5 +1,5 @@
 <template>
-  <section id="services" class="section services theme-night">
+  <section id="services" class="section services theme-dark">
     <div class="page">
       <header class="section-head">
         <p class="node-label">
@@ -176,8 +176,8 @@ import { services, processSteps } from '~/data/portfolio'
   margin-top: 80px;
   padding: 40px;
   border-radius: var(--r-xl);
-  background: var(--laterite);
-  color: #fbf0e2;
+  background: var(--blue);
+  color: #ffffff;
 }
 
 .cta-band__title {
@@ -188,13 +188,13 @@ import { services, processSteps } from '~/data/portfolio'
 }
 
 .cta-band__sub {
-  color: #fbe6d2;
+  color: #e6eeff;
   font-size: 16px;
 }
 
 .cta-band .btn--primary {
-  background: #fbf0e2;
-  color: var(--laterite);
+  background: #ffffff;
+  color: var(--blue);
 }
 
 .cta-band .btn--primary::before {
@@ -202,11 +202,11 @@ import { services, processSteps } from '~/data/portfolio'
 }
 
 .cta-band .btn--primary:hover {
-  color: #fbf0e2;
+  color: #ffffff;
 }
 
 .cta-band .btn:focus-visible {
-  outline-color: #fbf0e2;
+  outline-color: #ffffff;
 }
 
 @media (max-width: 960px) {

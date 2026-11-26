@@ -1,5 +1,5 @@
 <template>
-  <section class="band theme-laterite" aria-label="Ce que je fais">
+  <section class="band theme-accent" aria-label="Ce que je fais">
     <div class="band__row" data-band="-1">
       <span v-for="n in 2" :key="`a${n}`" class="band__group" :aria-hidden="n > 1">
         <template v-for="w in rowA" :key="w">
@@ -62,7 +62,7 @@ const rowB = ['Vue', 'Nuxt', 'Node.js', 'WordPress', 'WooCommerce', 'Magento', '
   flex: none;
   width: clamp(40px, 5vw, 72px);
   height: auto;
-  color: var(--ochre);
+  color: var(--cyan);
   filter: saturate(1.1);
 }
 
@@ -81,7 +81,7 @@ const rowB = ['Vue', 'Nuxt', 'Node.js', 'WordPress', 'WooCommerce', 'Magento', '
 
 .band__sep {
   font-family: var(--font-mono);
-  color: rgba(251, 240, 226, 0.5);
+  color: rgba(255, 255, 255, 0.5);
   font-size: clamp(16px, 1.8vw, 24px);
 }
 

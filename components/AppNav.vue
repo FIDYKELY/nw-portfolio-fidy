@@ -1,6 +1,6 @@
 <template>
-  <header class="nav theme-night" :class="{ 'nav--scrolled': scrolled }">
-    <div class="page nav__inner">
+  <header class="nav theme-dark" :class="{ 'nav--scrolled': scrolled }">
+    <div class="page nav__inner glass glass--dark">
       <a href="#top" class="nav__brand" @click="menuOpen = false">
         <span class="nav__mark" aria-hidden="true">
           <svg viewBox="0 0 20 20" width="20" height="20">
@@ -40,7 +40,7 @@
     </div>
 
     <Transition name="menu">
-      <nav v-if="menuOpen" id="mobile-menu" class="nav__mobile" aria-label="Navigation mobile">
+      <nav v-if="menuOpen" id="mobile-menu" class="nav__mobile glass glass--dark" aria-label="Navigation mobile">
         <a
           v-for="item in items"
           :key="item.id"
@@ -109,24 +109,21 @@ onMounted(() => {
 <style scoped>
 .nav {
   position: fixed;
-  top: 0;
+  top: 12px;
   left: 0;
   right: 0;
   z-index: 100;
-  height: var(--nav-h);
-  background: rgba(21, 16, 13, 0.92);
-  backdrop-filter: saturate(1.2) blur(12px);
-  -webkit-backdrop-filter: saturate(1.2) blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--t-fast) var(--ease);
+  height: 56px;
+  background: transparent;
+  pointer-events: none;
 }
 
-.nav--scrolled {
-  border-bottom-color: var(--line);
-}
-
+/* the floating pill of liquid glass */
 .nav__inner {
+  pointer-events: auto;
   height: 100%;
+  padding: 0 8px 0 20px;
+  border-radius: 999px;
   display: flex;
   align-items: center;
   gap: 32px;
@@ -198,15 +195,15 @@ onMounted(() => {
 }
 
 .nav__mobile {
+  pointer-events: auto;
   position: absolute;
-  top: var(--nav-h);
-  left: 0;
-  right: 0;
+  top: calc(100% + 8px);
+  left: 20px;
+  right: 20px;
   display: grid;
   gap: 4px;
-  padding: 16px 20px 24px;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  padding: 12px 20px 20px;
+  border-radius: var(--r-xl);
 }
 
 .nav__mobile-link {

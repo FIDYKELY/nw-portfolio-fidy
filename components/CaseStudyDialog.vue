@@ -151,11 +151,11 @@ function onBackdrop(e: MouseEvent) {
   color: var(--ink);
   overflow: auto;
   overscroll-behavior: contain;
-  box-shadow: 0 32px 80px -24px rgba(31, 27, 22, 0.45);
+  box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.5);
 }
 
 .cs::backdrop {
-  background: rgba(15, 11, 9, 0.7);
+  background: rgba(3, 5, 10, 0.72);
 }
 
 .cs[open] {

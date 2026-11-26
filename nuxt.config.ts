@@ -38,7 +38,7 @@ export default defineNuxtConfig({
         { rel: 'canonical', href: `${SITE_URL}/` },
       ],
       meta: [
-        { name: 'theme-color', content: '#15100d' },
+        { name: 'theme-color', content: '#07090f' },
         { name: 'google-site-verification', content: 'mL53Meb8ZfFm43sHYA36eqaivvJJ84sH8KJbWMqHlhI' },
       ],
     },

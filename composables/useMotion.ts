@@ -1,6 +1,6 @@
 /**
  * Scroll-driven motion for the whole page: smooth scroll, heading line reveals,
- * image wipes, the laterite band and a few pointer micro-interactions.
+ * image wipes, the blue band and a few pointer micro-interactions.
  *
  * Everything is visible by default (server render, no JS, reduced motion).
  * The libraries load after hydration so they never block the first paint.
@@ -105,7 +105,7 @@ export function useMotion() {
         if (img) tl.fromTo(img, { scale: 1.25 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0.1)
       })
 
-      // ---------- the laterite band slides with the scroll ----------
+      // ---------- the blue band slides with the scroll ----------
       gsap.utils.toArray<HTMLElement>('[data-band]').forEach((row) => {
         const dir = Number(row.dataset.band)
         gsap.fromTo(
