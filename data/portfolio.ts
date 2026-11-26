@@ -1,163 +1,113 @@
+export const profile = {
+  name: 'Fidiniaina Ratsimanohatra',
+  shortName: 'Fidiniaina R.',
+  role: 'Développeur web et automatisation',
+  city: 'Antananarivo, Madagascar',
+  timezone: 'UTC+3',
+  email: 'fidy.ratsimanohatra@gmail.com',
+  /** Lien vers le CV en PDF (ex. '/cv-fidiniaina-ratsimanohatra.pdf'). Laisser vide tant qu'il n'existe pas. */
+  cvUrl: '',
+}
+
 export const socialLinks = [
-  { icon: 'mdi-github', label: 'GitHub', link: 'https://github.com/FIDYKELY' },
-  { icon: 'mdi-linkedin', label: 'LinkedIn', link: 'https://www.linkedin.com/in/fidy-niaina-107273319/' },
-  { icon: 'mdi-facebook', label: 'Facebook', link: 'https://www.facebook.com/profile.php?id=100004683916160' },
+  { label: 'LinkedIn', handle: 'fidy-niaina', href: 'https://www.linkedin.com/in/fidy-niaina-107273319/' },
+  { label: 'GitHub', handle: 'FIDYKELY', href: 'https://github.com/FIDYKELY' },
 ]
 
-export const heroBadges = [
-  { label: 'Vue.js', icon: 'devicon-vuejs-plain colored', delay: 0 },
-  { label: 'Nuxt', icon: 'devicon-nuxtjs-plain colored', delay: 0.4 },
-  { label: 'Node.js', icon: 'devicon-nodejs-plain colored', delay: 0.8 },
-  { label: 'WordPress', icon: 'devicon-wordpress-plain colored', delay: 1.2 },
-  { label: 'n8n', icon: '/images/N8n-logo-new.svg', type: 'image' as const, delay: 1.6 },
-  { label: 'JavaScript', icon: 'devicon-javascript-plain colored', delay: 2 },
-  { label: 'PHP', icon: 'devicon-php-plain colored', delay: 2.4 },
+/** Faits vérifiables, tirés des projets et du parcours. */
+export const facts = [
+  { value: '100+', label: 'champs remplis par robot sur France-Visas, pour chaque demande Visalog' },
+  { value: '2', label: 'plateformes que j\'ai construites et qui tournent en production' },
+  { value: '4', label: 'expériences : 3 postes en entreprise et 2 ans en freelance' },
+  { value: 'Bac+5', label: 'Master 2 MIAGE à l\'E.S.M.I.A, promotion 2025' },
 ]
 
-export const education = [
+export const services = [
   {
-    title: 'Master 2 M.I.A.G.E',
-    period: '2024-2025',
-    description: 'E.S.M.I.A — Méthodes informatiques appliquées à la gestion des entreprises',
+    num: '01',
+    title: 'Application web sur mesure',
+    body: 'Un espace client, un back-office ou un outil interne. Interface Vue ou Nuxt rapide, API Node.js et Express propre, mise en ligne et documentée.',
+    deliverables: ['Interface Vue / Nuxt', 'API REST Node.js', 'Paiement Stripe', 'Déploiement'],
+    proof: 'Boutique e-commerce, Sunny Pool',
   },
   {
-    title: 'Master 1 M.I.A.G.E',
-    period: '2022-2023',
-    description: 'E.S.M.I.A — Méthodes informatiques appliquées à la gestion des entreprises',
+    num: '02',
+    title: 'Site WordPress et e-commerce',
+    body: 'Un site vitrine ou une boutique que vous modifiez vous-même. Quand l\'existant ne suffit pas, j\'écris l\'extension : types de contenu, hooks, écrans d\'administration.',
+    deliverables: ['WordPress / Elementor', 'WooCommerce', 'Magento 2', 'Plugins sur mesure'],
+    proof: 'MNACOM, back-office Visalog',
   },
   {
-    title: 'Licence en Sciences et Technologies',
-    period: '2018-2021',
-    description: 'E.S.M.I.A — Parcours Informatique, Risques et Décision',
+    num: '03',
+    title: 'Automatisation et intégrations',
+    body: 'Les tâches que quelqu\'un refait chaque jour à la main deviennent un workflow : formulaires remplis par robot, emails envoyés, données poussées dans le CRM.',
+    deliverables: ['Workflows n8n', 'Robots Puppeteer', 'OpenAI', 'Webhooks et API'],
+    proof: 'Visalog, scrapHunter',
   },
+]
+
+export const processSteps = [
+  { title: 'Cadrage', body: 'On liste ce qui doit changer, les contraintes et la façon de mesurer que c\'est réussi.' },
+  { title: 'Architecture', body: 'Choix de la stack, maquettes et schéma des flux à automatiser, validés avec vous.' },
+  { title: 'Développement', body: 'Des itérations courtes avec une version en ligne à tester à chaque étape.' },
+  { title: 'Mise en ligne', body: 'Déploiement, documentation, prise en main et suivi après livraison.' },
 ]
 
 export const experiences = [
   {
     company: 'SMART DEV',
-    title: 'Développeur Web & Automatisation (09/2025 - 06/2026)',
-    period: '09/2025 — 06/2026',
-    description:
-      'Refonte WordPress/Elementor, bots Puppeteer, agents d\'automatisation n8n et intégrations API.',
+    title: 'Développeur web et automatisation',
+    period: 'sept. 2025 – juin 2026',
     tasks: [
-      'Refonte de site WordPress/Elementor et personnalisation avancée (CPT, hooks, admin)',
-      'Développement de robots Puppeteer pour l\'automatisation web et le scraping scalable',
-      'Création et orchestration d\'agents d\'automatisation workflow via n8n (avec IA / OpenAI)',
-      'Suivi de versions et déploiements avec Git / GitHub'
+      'Plugins WordPress écrits de zéro : types de contenu, hooks, écrans d\'administration, API',
+      'Refontes WordPress / Elementor avec migration, sécurisation et gain de performance',
+      'Agents et assistants d\'automatisation orchestrés dans n8n, avec OpenAI',
+      'Plateforme de scraping Puppeteer : sessions, parsing et export structuré',
     ],
-    tech: ['WordPress', 'Elementor', 'Puppeteer', 'n8n', 'PHP', 'JavaScript', 'Git', 'GitHub'],
+    tech: ['WordPress', 'PHP', 'n8n', 'Puppeteer', 'OpenAI', 'Git'],
   },
   {
     company: 'L\'Atout Service',
-    title: 'Développeur Magento (12/2024 - 02/2025)',
-    period: '12/2024 — 02/2025',
-    description: 'Développement e-commerce Magento 2 (3 mois), intégration de modules et optimisation.',
+    title: 'Développeur Magento',
+    period: 'déc. 2024 – févr. 2025',
     tasks: [
-      'Développement et intégration de fonctionnalités e-commerce sur Magento 2',
-      'Création et personnalisation de modules sur mesure',
-      'Optimisation des performances et résolution de bugs back/front'
+      'Fonctionnalités e-commerce et modules sur mesure pour Magento 2',
+      'Correction de bugs et optimisation des performances, back et front',
     ],
-    tech: ['Magento 2', 'PHP', 'JavaScript', 'MySQL', 'E-commerce'],
+    tech: ['Magento 2', 'PHP', 'MySQL', 'JavaScript'],
   },
   {
     company: 'Profily',
-    title: 'Développeur JS Vue/Node (01/2024 - 03/2024)',
-    period: '01/2024 — 03/2024',
-    description: 'Développement frontend Vue.js et API REST Node.js (3 mois).',
+    title: 'Développeur JavaScript Vue / Node',
+    period: 'janv. 2024 – mars 2024',
     tasks: [
-      'Développement d\'interfaces utilisateur dynamiques et responsives avec Vue.js',
-      'Conception et implémentation d\'API REST avec Node.js & Express',
-      'Intégration de maquettes UI/UX et optimisation de l\'expérience utilisateur'
+      'Interfaces Vue.js responsives intégrées depuis les maquettes',
+      'API REST avec Node.js et Express',
     ],
-    tech: ['Vue.js', 'Node.js', 'Express', 'JavaScript', 'REST API'],
+    tech: ['Vue.js', 'Node.js', 'Express'],
   },
   {
     company: 'Freelance',
-    title: 'Data Annotator (06/2019 - 09/2021)',
-    period: '06/2019 — 09/2021',
-    description: 'Annotation de données 2D/3D et nuages de points LiDAR pour le développement d\'IA de conduite autonome.',
+    title: 'Annotateur de données pour l\'IA',
+    period: 'juin 2019 – sept. 2021',
     tasks: [
-      'Annotation et étiquetage de données 2D (images) et 3D (LiDAR / nuages de points)',
-      'Contrôle qualité et vérification de la précision des données d\'entraînement pour modèles IA',
-      'Collaboration sur des projets de vision par ordinateur appliqués aux véhicules autonomes'
+      'Annotation d\'images 2D et de nuages de points LiDAR 3D pour la conduite autonome',
+      'Contrôle qualité des jeux de données d\'entraînement',
     ],
-    tech: ['Data Annotation', 'LiDAR 3D', 'Computer Vision', 'IA Data'],
+    tech: ['LiDAR 3D', 'Vision par ordinateur'],
   },
 ]
 
-export const techCategories = [
-  {
-    title: 'Frontend',
-    items: [
-      { name: 'Vue.js', icon: 'devicon-vuejs-plain colored' },
-      { name: 'Nuxt', icon: 'devicon-nuxtjs-plain colored' },
-      { name: 'JavaScript', icon: 'devicon-javascript-plain colored' },
-      { name: 'HTML5', icon: 'devicon-html5-plain colored' },
-      { name: 'CSS3', icon: 'devicon-css3-plain colored' },
-      { name: 'Tailwind', icon: 'devicon-tailwindcss-plain colored' },
-      { name: 'Vuetify', icon: 'devicon-vuetify-plain colored' },
-      { name: 'Elementor', icon: '/images/elementor.svg', type: 'image' as const },
-    ],
-  },
-  {
-    title: 'Backend',
-    items: [
-      { name: 'Node.js', icon: 'devicon-nodejs-plain colored' },
-      { name: 'Express', icon: 'devicon-express-original colored' },
-      { name: 'PHP', icon: 'devicon-php-plain colored' },
-      { name: 'Python', icon: 'devicon-python-plain colored' },
-      { name: 'MySQL', icon: 'devicon-mysql-plain colored' },
-      { name: 'Symfony', icon: 'devicon-symfony-plain colored' },
-    ],
-  },
-  {
-    title: 'CMS',
-    items: [
-      { name: 'WordPress', icon: 'devicon-wordpress-plain colored' },
-      { name: 'WooCommerce', icon: 'devicon-woocommerce-plain colored' },
-      { name: 'Magento', icon: 'devicon-magento-plain colored' },
-    ],
-  },
-  {
-    title: 'Automation',
-    items: [
-      { name: 'n8n', icon: '/images/N8n-logo-new.svg', type: 'image' as const },
-      { name: 'Puppeteer', icon: 'devicon-puppeteer-plain colored' },
-      { name: 'APIs', icon: 'mdi-api' },
-      { name: 'Webhooks', icon: 'mdi-webhook' },
-    ],
-  },
-  {
-    title: 'Tools',
-    items: [
-      { name: 'Git', icon: 'devicon-git-plain colored' },
-      { name: 'Docker', icon: 'devicon-docker-plain colored' },
-      { name: 'Postman', icon: 'devicon-postman-plain colored' },
-      { name: 'VS Code', icon: 'devicon-vscode-plain colored' },
-    ],
-  },
+export const education = [
+  { title: 'Master 2 MIAGE', school: 'E.S.M.I.A', period: '2024 – 2025' },
+  { title: 'Master 1 MIAGE', school: 'E.S.M.I.A', period: '2022 – 2023' },
+  { title: 'Licence Informatique, Risques et Décision', school: 'E.S.M.I.A', period: '2018 – 2021' },
 ]
 
-export const marqueeItems = [
-  { label: 'Vue.js', icon: 'devicon-vuejs-plain colored' },
-  { label: 'Nuxt', icon: 'devicon-nuxtjs-plain colored' },
-  { label: 'WordPress', icon: 'devicon-wordpress-plain colored' },
-  { label: 'Node.js', icon: 'devicon-nodejs-plain colored' },
-  { label: 'n8n', icon: '/images/N8n-logo-new.svg', type: 'image' as const },
-  { label: 'JavaScript', icon: 'devicon-javascript-plain colored' },
-  { label: 'PHP', icon: 'devicon-php-plain colored' },
-  { label: 'WooCommerce', icon: 'devicon-woocommerce-plain colored' },
-  { label: 'Puppeteer', icon: 'devicon-puppeteer-plain colored' },
-]
-
-export const labItems = [
-  { title: 'Automatisation de flux', desc: 'Orchestration n8n & webhooks' },
-  { title: 'Expérimentations UI', desc: 'Micro-interactions & layouts' },
-  { title: 'Automatisation de navigateur', desc: 'Puppeteer & modèles de scraping' },
-  { title: 'Intégrations API', desc: 'Connecteurs REST, OpenAI & CRM' },
-]
-
-export const stats = [
-  { value: 6, suffix: '+', label: 'Projets', sub: 'Livrés & documentés' },
-  { value: 4, suffix: '', label: 'Expériences', sub: 'Web & automatisation, data annotation' },
+export const stack = [
+  { group: 'Frontend', items: ['Vue.js', 'Nuxt', 'JavaScript', 'TypeScript', 'HTML / CSS', 'Tailwind', 'Vuetify'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'PHP', 'Symfony', 'Python', 'MySQL', 'PostgreSQL'] },
+  { group: 'CMS et e-commerce', items: ['WordPress', 'Elementor', 'WooCommerce', 'Magento 2'] },
+  { group: 'Automatisation', items: ['n8n', 'Puppeteer', 'OpenAI API', 'Webhooks', 'API REST'] },
+  { group: 'Outils', items: ['Git / GitHub', 'Docker', 'Postman', 'VS Code'] },
 ]

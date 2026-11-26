@@ -1,40 +1,45 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import vuetify from 'vite-plugin-vuetify';
+const SITE_URL = 'https://nw-portfolio-fidy.vercel.app'
 
 export default defineNuxtConfig({
-  site: {
-    url: 'https://nw-portfolio-fidy.vercel.app',
-    name: 'nw-portfolio-fidy'
-  },
   compatibilityDate: '2025-05-15',
   devtools: { enabled: false },
+
+  runtimeConfig: {
+    public: { siteUrl: SITE_URL },
+  },
+
   css: [
-    'vuetify/styles',
-    '@fortawesome/fontawesome-free/css/all.min.css',
+    '@fontsource-variable/instrument-sans/wght.css',
+    '@fontsource/jetbrains-mono/latin-400.css',
+    '@fontsource/jetbrains-mono/latin-500.css',
     '~/assets/styles/portfolio.css',
   ],
-  build: {
-    transpile: ['vuetify'],
+
+  features: {
+    inlineStyles: true,
   },
-  vite: {
-    plugins: [vuetify()],
+
+  // the page is static content: prerender it so Vercel serves plain HTML from the CDN
+  routeRules: {
+    '/': { prerender: true },
+    '/img/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
   },
+
   app: {
     head: {
-      title: 'Fidiniaina – Portfolio',
+      htmlAttrs: { lang: 'fr' },
+      charset: 'utf-8',
+      viewport: 'width=device-width, initial-scale=1',
       link: [
-        {
-          rel: 'stylesheet',
-          href: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css'
-        }
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'canonical', href: `${SITE_URL}/` },
       ],
       meta: [
-        {
-          name: 'google-site-verification',
-          content: 'mL53Meb8ZfFm43sHYA36eqaivvJJ84sH8KJbWMqHlhI'
-        }
-      ]
+        { name: 'theme-color', content: '#f7f4ee' },
+        { name: 'google-site-verification', content: 'mL53Meb8ZfFm43sHYA36eqaivvJJ84sH8KJbWMqHlhI' },
+      ],
     },
-    pageTransition: { name: 'page', mode: 'in-out' }
-  }
+  },
 })

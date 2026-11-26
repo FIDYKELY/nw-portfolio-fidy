@@ -1,237 +1,246 @@
 <template>
   <header class="nav" :class="{ 'nav--scrolled': scrolled }">
-    <div class="nav__inner">
-      <NuxtLink to="/#hero" class="nav__brand mono" aria-label="Accueil">
-        <span class="nav__brand-accent">&lt;FA/&gt;</span>
-      </NuxtLink>
+    <div class="page nav__inner">
+      <a href="#top" class="nav__brand" @click="menuOpen = false">
+        <span class="nav__mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="20" height="20">
+            <circle cx="4" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <path d="M7 10h6" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="16" cy="10" r="3" fill="currentColor" />
+          </svg>
+        </span>
+        <span>Fidiniaina R.</span>
+      </a>
 
       <nav class="nav__links" aria-label="Navigation principale">
         <a
           v-for="item in items"
           :key="item.id"
-          :href="item.href"
+          :href="`#${item.id}`"
           class="nav__link"
-          :class="{ 'nav__link--active': activeSection === item.id }"
+          :aria-current="active === item.id ? 'true' : undefined"
         >
           {{ item.label }}
         </a>
       </nav>
+
+      <a href="#contact" class="btn btn--primary btn--sm nav__cta">Me contacter</a>
 
       <button
         type="button"
         class="nav__toggle"
         :aria-expanded="menuOpen"
         aria-controls="mobile-menu"
+        :aria-label="menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
         @click="menuOpen = !menuOpen"
       >
-        <span class="sr-only">Menu</span>
-        <span class="nav__toggle-bar" />
-        <span class="nav__toggle-bar" />
+        <X v-if="menuOpen" :size="20" :stroke-width="1.5" aria-hidden="true" />
+        <Menu v-else :size="20" :stroke-width="1.5" aria-hidden="true" />
       </button>
     </div>
 
     <Transition name="menu">
-      <div v-if="menuOpen" id="mobile-menu" class="nav__mobile" @click.self="menuOpen = false">
-        <nav class="nav__mobile-inner" aria-label="Navigation mobile">
-          <a
-            v-for="item in items"
-            :key="item.id"
-            :href="item.href"
-            class="nav__mobile-link"
-            @click="menuOpen = false"
-          >
-            {{ item.label }}
-          </a>
-          <a href="#contact" class="btn-primary nav__mobile-cta" @click="menuOpen = false">
-            Contact
-          </a>
-        </nav>
-      </div>
+      <nav v-if="menuOpen" id="mobile-menu" class="nav__mobile" aria-label="Navigation mobile">
+        <a
+          v-for="item in items"
+          :key="item.id"
+          :href="`#${item.id}`"
+          class="nav__mobile-link"
+          @click="menuOpen = false"
+        >
+          {{ item.label }}
+        </a>
+        <a href="#contact" class="btn btn--primary nav__mobile-cta" @click="menuOpen = false">
+          Me contacter
+        </a>
+      </nav>
     </Transition>
   </header>
 </template>
 
 <script setup lang="ts">
-defineProps<{ activeSection: string }>()
+import { Menu, X } from 'lucide-vue-next'
 
 const items = [
-  { id: 'about', label: 'À propos', href: '#about' },
-  { id: 'services', label: 'Services', href: '#services' },
-  { id: 'work', label: 'Projets', href: '#work' },
-  { id: 'stack', label: 'Compétences', href: '#stack' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'projets', label: 'Projets' },
+  { id: 'services', label: 'Services' },
+  { id: 'parcours', label: 'Parcours' },
+  { id: 'competences', label: 'Compétences' },
 ]
 
 const scrolled = ref(false)
 const menuOpen = ref(false)
+const active = ref('')
 
 onMounted(() => {
   const onScroll = () => {
-    scrolled.value = window.scrollY > 24
+    scrolled.value = window.scrollY > 8
   }
   window.addEventListener('scroll', onScroll, { passive: true })
-  onUnmounted(() => window.removeEventListener('scroll', onScroll))
+  onScroll()
+
+  const sections = items
+    .map((i) => document.getElementById(i.id))
+    .filter((el): el is HTMLElement => !!el)
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) active.value = entry.target.id
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  )
+  sections.forEach((s) => observer.observe(s))
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') menuOpen.value = false
+  }
+  window.addEventListener('keydown', onKey)
+
+  onUnmounted(() => {
+    window.removeEventListener('scroll', onScroll)
+    window.removeEventListener('keydown', onKey)
+    observer.disconnect()
+  })
 })
 </script>
 
 <style scoped>
 .nav {
-  position: fixed;
-  inset: 0 0 auto;
+  position: sticky;
+  top: 0;
   z-index: 100;
   height: var(--nav-h);
-  display: flex;
-  align-items: center;
-  transition:
-    background 0.35s,
-    border-color 0.35s,
-    backdrop-filter 0.35s;
+  background: rgba(247, 244, 238, 0.86);
+  backdrop-filter: saturate(1.2) blur(12px);
+  -webkit-backdrop-filter: saturate(1.2) blur(12px);
   border-bottom: 1px solid transparent;
+  transition: border-color var(--t-fast) var(--ease);
 }
 
 .nav--scrolled {
-  background: rgba(11, 14, 19, 0.82);
-  backdrop-filter: blur(14px);
-  border-bottom-color: var(--line-soft);
+  border-bottom-color: var(--line);
 }
 
 .nav__inner {
+  height: 100%;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  width: 100%;
-  max-width: 1100px;      /* ✅ largeur maîtrisée, ni trop large ni trop étroite */
-  margin: 0 auto;         /* ✅ centre le bloc dans la page */
-  padding: 0 2rem;        /* ✅ respiration sur les côtés */
+  gap: 32px;
 }
 
 .nav__brand {
-  text-decoration: none;
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
   font-weight: 600;
-  color: var(--text);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--ink);
 }
 
-.nav__brand-accent {
+.nav__mark {
+  display: inline-flex;
   color: var(--accent);
 }
 
 .nav__links {
-  display: none;
-  gap: 0.25rem;
-  margin: 0 auto;         /* ✅ centre le groupe de liens entre brand et toggle */
-}
-
-@media (min-width: 768px) {
-  .nav__links {
-    display: flex;
-  }
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
 }
 
 .nav__link {
   position: relative;
-  padding: 0.5rem 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  color: var(--ink-2);
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
 }
 
-.nav__link:hover,
-.nav__link--active {
-  color: var(--text);
+.nav__link:hover {
+  color: var(--ink);
+  background: var(--paper-2);
 }
 
-.nav__link--active::after {
+.nav__link[aria-current='true'] {
+  color: var(--ink);
+}
+
+.nav__link[aria-current='true']::after {
   content: '';
   position: absolute;
-  left: 0.85rem;
-  right: 0.85rem;
-  bottom: 0.25rem;
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent), transparent);
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 1.5px;
+  background: var(--accent);
 }
 
 .nav__toggle {
-  margin-left: auto;      /* ⚠️ garde ça UNIQUEMENT pour le mobile */
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 0.5rem;
-  background: none;
-  border: none;
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--card);
+  color: var(--ink);
   cursor: pointer;
 }
 
-@media (min-width: 768px) {
-  .nav__toggle {
-    display: none;
-  }
-}
-
-.nav__toggle-bar {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--text);
-  border-radius: 1px;
-}
-
 .nav__mobile {
-  position: fixed;
-  inset: 0;
-  z-index: 99;
-  background: rgba(11, 14, 19, 0.96);
-  backdrop-filter: blur(20px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-}
-
-.nav__mobile-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-  width: 100%;
-  max-width: 320px;
+  position: absolute;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px 24px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
 .nav__mobile-link {
-  font-size: clamp(1.5rem, 6vw, 2rem);
-  font-weight: 600;
-  color: var(--text);
+  padding: 12px 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
   text-decoration: none;
-  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--line);
 }
 
 .nav__mobile-cta {
-  margin-top: 1rem;
+  margin-top: 16px;
 }
 
 .menu-enter-active,
 .menu-leave-active {
-  transition: opacity 0.35s var(--ease-out);
+  transition:
+    opacity 200ms var(--ease),
+    transform 200ms var(--ease);
 }
 
 .menu-enter-from,
 .menu-leave-to {
   opacity: 0;
+  transform: translateY(-6px);
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
+@media (max-width: 860px) {
+  .nav__links,
+  .nav__cta {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: inline-flex;
+  }
 }
 </style>

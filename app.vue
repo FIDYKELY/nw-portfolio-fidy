@@ -1,51 +1,66 @@
 <template>
-  <div>
-    <NuxtLayout>
-      <NuxtPage />
-    </NuxtLayout>
-  </div>
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>
 
 <script setup lang="ts">
+import { profile, socialLinks } from '~/data/portfolio'
+
+const { siteUrl } = useRuntimeConfig().public
+
+const title = 'Fidiniaina Ratsimanohatra · Développeur web et automatisation'
+const description =
+  'Développeur web à Antananarivo. Applications Vue/Nuxt et Node.js, sites WordPress et workflows n8n ou Puppeteer qui remplacent la saisie manuelle. Disponible en freelance et en CDI.'
+
+useSeoMeta({
+  title,
+  description,
+  author: profile.name,
+  ogType: 'website',
+  ogLocale: 'fr_FR',
+  ogSiteName: profile.name,
+  ogTitle: title,
+  ogDescription: description,
+  ogUrl: `${siteUrl}/`,
+  ogImage: `${siteUrl}/og.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: 'Fidiniaina Ratsimanohatra, développeur web et automatisation',
+  twitterCard: 'summary_large_image',
+  twitterTitle: title,
+  twitterDescription: description,
+  twitterImage: `${siteUrl}/og.png`,
+  robots: 'index, follow',
+})
+
 useHead({
-  link: [
-    { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-    { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+  script: [
     {
-      rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap',
+      // turns on scroll reveals only when JS runs, so content is never hidden without it
+      innerHTML: "document.documentElement.classList.add('js')",
+      tagPosition: 'head',
     },
     {
-      rel: 'stylesheet',
-      href: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css',
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: profile.name,
+        jobTitle: 'Développeur web et automatisation',
+        url: `${siteUrl}/`,
+        image: `${siteUrl}/img/graduate-800.webp`,
+        email: `mailto:${profile.email}`,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Antananarivo',
+          addressCountry: 'MG',
+        },
+        alumniOf: { '@type': 'CollegeOrUniversity', name: 'E.S.M.I.A' },
+        knowsAbout: ['Vue.js', 'Nuxt', 'Node.js', 'WordPress', 'n8n', 'Puppeteer', 'Automatisation', 'API REST'],
+        sameAs: socialLinks.map((s) => s.href),
+      }),
     },
   ],
 })
 </script>
-
-<style>
-.page-enter-active,
-.page-leave-active {
-  transition:
-    opacity 0.35s ease,
-    transform 0.35s ease;
-}
-
-.page-enter-from,
-.page-leave-to {
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-enter-active,
-  .page-leave-active {
-    transition: opacity 0.01ms;
-  }
-
-  .page-enter-from,
-  .page-leave-to {
-    transform: none;
-  }
-}
-</style>
