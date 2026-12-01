@@ -1,11 +1,11 @@
 <template>
   <div>
     <HeroSection />
-    <ScrollBand />
+    <SignalBand />
+    <CapabilitiesSection />
     <WorkSection />
-    <ServicesSection />
-    <AboutSection />
-    <StackSection />
+    <PipelineSection />
+    <ExperienceSection />
     <ContactSection />
   </div>
 </template>

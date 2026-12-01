@@ -1,129 +1,147 @@
 <template>
-  <header class="nav theme-dark" :class="{ 'nav--scrolled': scrolled }">
-    <div class="page nav__inner glass glass--dark">
-      <a href="#top" class="nav__brand" @click="menuOpen = false">
+  <header class="nav" :class="{ 'is-hidden': hidden && !open, 'is-solid': solid || open }">
+    <div class="page nav__bar">
+      <a href="#top" class="nav__brand" aria-label="Retour en haut">
         <span class="nav__mark" aria-hidden="true">
-          <svg viewBox="0 0 20 20" width="20" height="20">
-            <circle cx="4" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.5" />
-            <path d="M7 10h6" stroke="currentColor" stroke-width="1.5" />
-            <circle cx="16" cy="10" r="3" fill="currentColor" />
+          <svg viewBox="0 0 24 24" width="22" height="22">
+            <circle cx="5" cy="12" r="2.6" />
+            <circle cx="19" cy="5" r="2.6" />
+            <circle cx="19" cy="19" r="2.6" />
+            <path d="M7.4 11 16.6 6M7.4 13l9.2 5" />
           </svg>
         </span>
-        <span>Fidiniaina R.</span>
+        <span class="nav__name">{{ profile.shortName }}</span>
       </a>
 
       <nav class="nav__links" aria-label="Navigation principale">
-        <a
-          v-for="item in items"
-          :key="item.id"
-          :href="`#${item.id}`"
-          class="nav__link"
-          :aria-current="active === item.id ? 'true' : undefined"
-        >
-          {{ item.label }}
+        <a v-for="l in links" :key="l.href" :href="l.href" class="nav__link mono" @pointerenter="scramble">
+          <span class="nav__idx">{{ l.idx }}</span><span data-text>{{ l.label }}</span>
         </a>
       </nav>
 
-      <a href="#contact" class="btn btn--primary btn--sm nav__cta" data-magnetic>Me contacter</a>
+      <a href="#contact" class="nav__cta mono" data-magnetic>
+        <span class="nav__dot" aria-hidden="true" /> dispo pour un projet
+      </a>
 
       <button
         type="button"
-        class="nav__toggle"
-        :aria-expanded="menuOpen"
-        aria-controls="mobile-menu"
-        :aria-label="menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'"
-        @click="menuOpen = !menuOpen"
+        class="nav__burger"
+        :aria-expanded="open"
+        aria-controls="nav-menu"
+        :aria-label="open ? 'Fermer le menu' : 'Ouvrir le menu'"
+        @click="open = !open"
       >
-        <X v-if="menuOpen" :size="20" :stroke-width="1.5" aria-hidden="true" />
-        <Menu v-else :size="20" :stroke-width="1.5" aria-hidden="true" />
+        <span /><span />
       </button>
     </div>
 
-    <Transition name="menu">
-      <nav v-if="menuOpen" id="mobile-menu" class="nav__mobile glass glass--dark" aria-label="Navigation mobile">
-        <a
-          v-for="item in items"
-          :key="item.id"
-          :href="`#${item.id}`"
-          class="nav__mobile-link"
-          @click="menuOpen = false"
-        >
-          {{ item.label }}
-        </a>
-        <a href="#contact" class="btn btn--primary nav__mobile-cta" @click="menuOpen = false">
-          Me contacter
+    <div id="nav-menu" class="menu" :class="{ 'is-open': open }" :inert="!open">
+      <nav class="page menu__links" aria-label="Menu mobile">
+        <a v-for="(l, i) in links" :key="l.href" :href="l.href" class="menu__link" :style="{ '--i': i }" @click="open = false">
+          <span class="mono">{{ l.idx }}</span>{{ l.label }}
         </a>
       </nav>
-    </Transition>
+      <p class="page menu__foot mono">{{ profile.email }}</p>
+    </div>
   </header>
 </template>
 
 <script setup lang="ts">
-import { Menu, X } from 'lucide-vue-next'
+import { profile } from '~/data/portfolio'
 
-const items = [
-  { id: 'projets', label: 'Projets' },
-  { id: 'services', label: 'Services' },
-  { id: 'parcours', label: 'Parcours' },
-  { id: 'competences', label: 'Compétences' },
+const links = [
+  { href: '#capacites', label: 'capacités', idx: '01' },
+  { href: '#projets', label: 'projets', idx: '02' },
+  { href: '#methode', label: 'méthode', idx: '03' },
+  { href: '#parcours', label: 'parcours', idx: '04' },
+  { href: '#contact', label: 'contact', idx: '05' },
 ]
 
-const scrolled = ref(false)
-const menuOpen = ref(false)
-const active = ref('')
+const open = ref(false)
+const hidden = ref(false)
+const solid = ref(false)
 
-onMounted(() => {
-  const onScroll = () => {
-    scrolled.value = window.scrollY > 8
-  }
-  window.addEventListener('scroll', onScroll, { passive: true })
-  onScroll()
-
-  const sections = ['top', ...items.map((i) => i.id)]
-    .map((id) => document.getElementById(id))
-    .filter((el): el is HTMLElement => !!el)
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) active.value = entry.target.id === 'top' ? '' : entry.target.id
-      }
-    },
-    { rootMargin: '-45% 0px -50% 0px' },
-  )
-  sections.forEach((s) => observer.observe(s))
-
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') menuOpen.value = false
-  }
-  window.addEventListener('keydown', onKey)
-
-  onUnmounted(() => {
-    window.removeEventListener('scroll', onScroll)
-    window.removeEventListener('keydown', onKey)
-    observer.disconnect()
-  })
+watch(open, (v) => {
+  if (import.meta.client) document.documentElement.style.overflow = v ? 'hidden' : ''
 })
+
+// le libellé se « décode » au survol, comme une sortie de modèle
+const GLYPHS = 'abcdefghijklmnopqrstuvwxyz01<>/_*#'
+function scramble(e: PointerEvent) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const el = (e.currentTarget as HTMLElement).querySelector<HTMLElement>('[data-text]')
+  if (!el || el.dataset.busy) return
+  const final = el.textContent ?? ''
+  el.dataset.busy = '1'
+  let frame = 0
+  const step = () => {
+    el.textContent = final
+      .split('')
+      .map((c, i) => (i < frame / 2 ? c : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+      .join('')
+    frame++
+    if (frame / 2 <= final.length) requestAnimationFrame(step)
+    else {
+      el.textContent = final
+      delete el.dataset.busy
+    }
+  }
+  step()
+}
+
+let lastY = 0
+const onScroll = () => {
+  const y = window.scrollY
+  solid.value = y > 40
+  hidden.value = y > 400 && y > lastY
+  lastY = y
+}
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <style scoped>
 .nav {
   position: fixed;
-  top: 12px;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  height: 56px;
-  background: transparent;
-  pointer-events: none;
+  inset: 0 0 auto;
+  z-index: 50;
+  transition: transform 600ms var(--ease);
+  animation: drop 1000ms var(--ease) 300ms backwards;
 }
 
-/* the floating pill of liquid glass */
-.nav__inner {
-  pointer-events: auto;
-  height: 100%;
-  padding: 0 8px 0 20px;
-  border-radius: 999px;
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+.nav.is-hidden {
+  transform: translateY(-110%);
+}
+
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transition: opacity 400ms var(--ease);
+}
+
+.nav.is-solid::before {
+  opacity: 1;
+}
+
+.nav__bar {
+  position: relative;
+  height: var(--nav-h);
   display: flex;
   align-items: center;
   gap: 32px;
@@ -133,16 +151,30 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 17px;
   font-weight: 600;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  color: var(--ink);
+  letter-spacing: -0.02em;
+  font-size: 17px;
 }
 
 .nav__mark {
-  display: inline-flex;
-  color: var(--accent);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  transition: transform 600ms var(--ease), border-color 300ms;
+}
+
+.nav__mark svg {
+  fill: var(--signal);
+  stroke: var(--ink-2);
+  stroke-width: 1.4;
+}
+
+.nav__brand:hover .nav__mark {
+  transform: rotate(-90deg);
+  border-color: var(--signal);
 }
 
 .nav__links {
@@ -152,94 +184,158 @@ onMounted(() => {
 }
 
 .nav__link {
-  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
   padding: 8px 12px;
-  border-radius: 8px;
-  font-size: 15px;
+  border-radius: 999px;
   color: var(--ink-2);
-  text-decoration: none;
-  transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+  transition: color var(--t-fast), background-color var(--t-fast);
 }
 
 .nav__link:hover {
   color: var(--ink);
-  background: var(--paper-2);
+  background: rgba(243, 242, 236, 0.06);
 }
 
-.nav__link[aria-current='true'] {
-  color: var(--ink);
+.nav__idx {
+  font-size: 10px;
+  color: var(--signal);
 }
 
-.nav__link[aria-current='true']::after {
-  content: '';
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 2px;
-  height: 1.5px;
-  background: var(--accent);
+.nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 255, 63, 0.35);
+  background: var(--signal-soft);
+  color: var(--signal);
+  transition: background-color var(--t-fast), color var(--t-fast);
 }
 
-.nav__toggle {
+.nav__cta:hover {
+  background: var(--signal);
+  color: var(--on-accent);
+}
+
+.nav__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dot 2s ease-in-out infinite;
+}
+
+@keyframes dot {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.nav__burger {
   display: none;
   margin-left: auto;
   width: 44px;
   height: 44px;
-  align-items: center;
-  justify-content: center;
+  border-radius: 999px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--r-md);
-  background: var(--card);
-  color: var(--ink);
+  background: transparent;
   cursor: pointer;
+  position: relative;
 }
 
-.nav__mobile {
-  pointer-events: auto;
+.nav__burger span {
   position: absolute;
-  top: calc(100% + 8px);
-  left: 20px;
-  right: 20px;
+  left: 13px;
+  right: 13px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 500ms var(--ease);
+}
+
+.nav__burger span:first-child {
+  transform: translateY(-4px);
+}
+
+.nav__burger span:last-child {
+  transform: translateY(4px);
+}
+
+.nav__burger[aria-expanded='true'] span:first-child {
+  transform: rotate(45deg);
+}
+
+.nav__burger[aria-expanded='true'] span:last-child {
+  transform: rotate(-45deg);
+}
+
+.menu {
+  position: fixed;
+  inset: var(--nav-h) 0 0;
+  background: var(--paper);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 700ms var(--ease-io);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 32px;
+}
+
+.menu.is-open {
+  clip-path: inset(0 0 0 0);
+}
+
+.menu__links {
   display: grid;
-  gap: 4px;
-  padding: 12px 20px 20px;
-  border-radius: var(--r-xl);
 }
 
-.nav__mobile-link {
-  padding: 12px 0;
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--ink);
-  text-decoration: none;
+.menu__link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: clamp(40px, 12vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
   border-bottom: 1px solid var(--line);
-}
-
-.nav__mobile-cta {
-  margin-top: 16px;
-}
-
-.menu-enter-active,
-.menu-leave-active {
-  transition:
-    opacity 200ms var(--ease),
-    transform 200ms var(--ease);
-}
-
-.menu-enter-from,
-.menu-leave-to {
+  padding-block: 6px;
+  transform: translateY(30px);
   opacity: 0;
-  transform: translateY(-6px);
+  transition: transform 700ms var(--ease), opacity 700ms var(--ease);
+  transition-delay: calc(var(--i) * 60ms + 150ms);
 }
 
-@media (max-width: 860px) {
+.menu__link .mono {
+  font-size: 12px;
+  color: var(--signal);
+}
+
+.menu.is-open .menu__link {
+  transform: none;
+  opacity: 1;
+}
+
+.menu__foot {
+  color: var(--ink-3);
+}
+
+@media (min-width: 961px) {
+  .menu {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
   .nav__links,
   .nav__cta {
     display: none;
   }
 
-  .nav__toggle {
-    display: inline-flex;
+  .nav__burger {
+    display: block;
   }
 }
 </style>

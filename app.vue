@@ -9,9 +9,9 @@ import { profile, socialLinks } from '~/data/portfolio'
 
 const { siteUrl } = useRuntimeConfig().public
 
-const title = 'Fidiniaina Ratsimanohatra · Développeur web et automatisation'
+const title = 'Fidiniaina Ratsimanohatra · Développeur senior IA et automatisation'
 const description =
-  'Développeur web à Antananarivo. Applications Vue/Nuxt et Node.js, sites WordPress et workflows n8n ou Puppeteer qui remplacent la saisie manuelle. Disponible en freelance et en CDI.'
+  'Développeur senior IA et automatisation à Antananarivo. Agents et assistants LLM, transcription d’appels en direct, workflows n8n et robots web, branchés sur vos outils et en production.'
 
 useSeoMeta({
   title,
@@ -26,7 +26,7 @@ useSeoMeta({
   ogImage: `${siteUrl}/og.png`,
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  ogImageAlt: 'Fidiniaina Ratsimanohatra, développeur web et automatisation',
+  ogImageAlt: 'Fidiniaina Ratsimanohatra, développeur senior IA et automatisation',
   twitterCard: 'summary_large_image',
   twitterTitle: title,
   twitterDescription: description,
@@ -47,7 +47,7 @@ useHead({
         '@context': 'https://schema.org',
         '@type': 'Person',
         name: profile.name,
-        jobTitle: 'Développeur web et automatisation',
+        jobTitle: 'Développeur senior IA et automatisation',
         url: `${siteUrl}/`,
         image: `${siteUrl}/img/graduate-800.webp`,
         email: `mailto:${profile.email}`,
@@ -57,7 +57,7 @@ useHead({
           addressCountry: 'MG',
         },
         alumniOf: { '@type': 'CollegeOrUniversity', name: 'E.S.M.I.A' },
-        knowsAbout: ['Vue.js', 'Nuxt', 'Node.js', 'WordPress', 'n8n', 'Puppeteer', 'Automatisation', 'API REST'],
+        knowsAbout: ['Agents IA', 'LLM', 'Speech-to-text', 'n8n', 'Puppeteer', 'Automatisation', 'Laravel', 'Node.js', 'Vue.js', 'Nuxt'],
         sameAs: socialLinks.map((s) => s.href),
       }),
     },

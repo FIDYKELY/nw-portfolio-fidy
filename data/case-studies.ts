@@ -27,7 +27,7 @@ export const caseStudies: CaseStudy[] = [
   {
     "slug": "visalog",
     "name": "Visalog",
-    "kind": "Plateforme web et automatisation",
+    "kind": "Agent IA · robots web · n8n",
     "cover": {
       "src": "/img/landing-page-visalog.webp",
       "w": 1600,
@@ -230,7 +230,7 @@ export const caseStudies: CaseStudy[] = [
   {
     "slug": "sunny-pool",
     "name": "Sunny Pool",
-    "kind": "Application web et IA",
+    "kind": "Assistant IA · vision",
     "cover": {
       "src": "/img/accueuil-sunny.webp",
       "w": 1600,
@@ -350,7 +350,7 @@ export const caseStudies: CaseStudy[] = [
   {
     "slug": "scraphunter",
     "name": "scrapHunter",
-    "kind": "Outil de prospection B2B",
+    "kind": "Pipeline de données · scoring LLM",
     "cover": {
       "src": "/img/scrape-landing.webp",
       "w": 1600,
@@ -473,7 +473,7 @@ export const caseStudies: CaseStudy[] = [
   {
     "slug": "ecommerce",
     "name": "Boutique e-commerce complète",
-    "kind": "Projet fullstack",
+    "kind": "Fullstack · Nuxt et Node",
     "cover": {
       "src": "/img/project1-frontend-2.webp",
       "w": 1600,
@@ -613,7 +613,7 @@ export const caseStudies: CaseStudy[] = [
   {
     "slug": "mnacom",
     "name": "MNACOM",
-    "kind": "Site vitrine WordPress",
+    "kind": "WordPress · vitrine",
     "cover": {
       "src": "/img/mna.webp",
       "w": 1600,
