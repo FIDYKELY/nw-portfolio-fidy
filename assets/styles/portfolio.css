@@ -1,7 +1,7 @@
 /*
   Direction « Live run » (voir DESIGN.md)
   Produit   : développeur senior IA et automatisation
-  Monde     : une IA qui travaille la nuit : canevas noir, signal vert phosphore, braise des jetons
+  Monde     : une IA qui travaille la nuit : canevas noir, signal vert phosphore, impulsion cyan des jetons
   Signature : nœuds reliés par des filets où circulent des signaux, traces mono en direct
 */
 
@@ -21,15 +21,15 @@
   --paper-2: #0e1013;
   --card: #121519;
   --raised: #1a1e24;
-  --ink: #f3f2ec;
+  --ink: #eef1f5;
   --ink-2: #b4b6b8;
   --ink-3: #8a8f96;
-  --line: rgba(243, 242, 236, 0.1);
-  --line-strong: rgba(243, 242, 236, 0.2);
+  --line: rgba(238, 241, 245, 0.1);
+  --line-strong: rgba(238, 241, 245, 0.2);
 
   --signal: #d4ff3f;
   --signal-soft: rgba(212, 255, 63, 0.12);
-  --ember: #ff6a3d;
+  --pulse: #36e2ff;
   --mist: #8fb3ff;
 
   /* rôles utilisés par les composants partagés (boîte de dialogue) */
@@ -345,7 +345,7 @@ button {
 .todo {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ember);
+  color: var(--pulse);
 }
 
 /* grain très léger sur tout le canevas */

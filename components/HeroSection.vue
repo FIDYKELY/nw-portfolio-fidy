@@ -57,7 +57,7 @@ import { profile } from '~/data/portfolio'
 
 /**
  * Le titre s'écrit jeton par jeton, comme une réponse de modèle en streaming :
- * chaque mot naît flou et couleur braise, puis se pose en blanc. Pur CSS, visible sans JS.
+ * chaque mot naît flou et couleur cyan, puis se pose en blanc. Pur CSS, visible sans JS.
  */
 const raw: [string, boolean?][][] = [
   [['Je'], ['construis']],
@@ -147,12 +147,12 @@ onUnmounted(() => clearInterval(tick))
     opacity: 0;
     filter: blur(14px);
     transform: translateY(0.18em);
-    color: var(--ember);
+    color: var(--pulse);
   }
   45% {
     opacity: 1;
     filter: blur(0);
-    color: var(--ember);
+    color: var(--pulse);
   }
   100% {
     transform: none;
@@ -165,12 +165,12 @@ onUnmounted(() => clearInterval(tick))
     opacity: 0;
     filter: blur(14px);
     transform: translateY(0.18em);
-    color: var(--ember);
+    color: var(--pulse);
   }
   45% {
     opacity: 1;
     filter: blur(0);
-    color: var(--ember);
+    color: var(--pulse);
   }
   100% {
     transform: none;

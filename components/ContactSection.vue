@@ -158,7 +158,7 @@ async function submitForm(e: Event) {
   width: min(1200px, 140vw);
   aspect-ratio: 1;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(212, 255, 63, 0.12), rgba(255, 106, 61, 0.05) 50%, transparent);
+  background: radial-gradient(closest-side, rgba(212, 255, 63, 0.12), rgba(54, 226, 255, 0.05) 50%, transparent);
   pointer-events: none;
 }
 
@@ -367,7 +367,7 @@ async function submitForm(e: Event) {
 }
 
 .form__feedback.is-err {
-  color: var(--ember);
+  color: var(--pulse);
 }
 
 @media (max-width: 900px) {

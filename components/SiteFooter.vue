@@ -41,7 +41,7 @@ const letters = 'fidiniaina'.split('')
 .foot__ch {
   display: inline-block;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(243, 242, 236, 0.3);
+  -webkit-text-stroke: 1px rgba(238, 241, 245, 0.3);
   transition: color 600ms var(--ease), -webkit-text-stroke-color 600ms var(--ease), transform 600ms var(--ease);
 }
 

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="t d">
+  <title id="t">Fidiniaina Ratsimanohatra — Senior AI &amp; Automation Developer</title>
+  <desc id="d">An AI agent pipeline running live: call, transcription, LLM, CRM, ticket.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#eef1f5" fill-opacity=".07" />
+    </pattern>
+    <radialGradient id="glow" cx="78%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#d4ff3f" stop-opacity=".14" />
+      <stop offset=".5" stop-color="#36e2ff" stop-opacity=".04" />
+      <stop offset="1" stop-color="#08090b" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="frame"><rect width="1200" height="380" rx="24" /></clipPath>
+    <style>
+      .sans { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+      .wire { fill: none; stroke: #eef1f5; stroke-opacity: .2; stroke-width: 1.2; stroke-dasharray: 3 5; }
+      .pkt { fill: none; stroke: #d4ff3f; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 14 200; stroke-dashoffset: 14; opacity: 0; animation: pkt 8s cubic-bezier(.65,0,.35,1) infinite; }
+      .node circle.core { fill: #8a8f96; animation: core 8s infinite; }
+      .node circle.ring { fill: #0e1013; stroke: #eef1f5; stroke-opacity: .2; animation: ring 8s infinite; }
+      .lbl { fill: #8a8f96; font-size: 13px; }
+      .line { opacity: 0; animation: line 8s infinite; }
+      .cursor { animation: blink 1s steps(1) infinite; }
+      .live { animation: pulse 1.6s ease-out infinite; transform-origin: 676px 66px; }
+      .p1 { animation-delay: .9s; } .p2 { animation-delay: 2.1s; } .p3 { animation-delay: 3.3s; } .p4 { animation-delay: 4.5s; }
+      .n0 * { animation-delay: .2s; } .n1 * { animation-delay: 1.4s; } .n2 * { animation-delay: 2.6s; } .n3 * { animation-delay: 3.8s; } .n4 * { animation-delay: 5s; }
+      .l0 { animation-delay: .3s; } .l1 { animation-delay: 1.5s; } .l2 { animation-delay: 2.7s; } .l3 { animation-delay: 3.9s; } .l4 { animation-delay: 5.1s; } .l5 { animation-delay: 6s; }
+      @keyframes pkt { 0% { opacity: 1; stroke-dashoffset: 14; } 12% { opacity: 1; stroke-dashoffset: -200; } 13%, 100% { opacity: 0; stroke-dashoffset: -200; } }
+      @keyframes core { 0% { fill: #d4ff3f; } 14% { fill: #d4ff3f; } 16%, 92% { fill: #eef1f5; } 100% { fill: #8a8f96; } }
+      @keyframes ring { 0% { stroke: #d4ff3f; stroke-opacity: 1; fill: #1b2210; } 14% { stroke: #d4ff3f; stroke-opacity: 1; fill: #1b2210; } 16%, 92% { stroke: #d4ff3f; stroke-opacity: .4; fill: #0e1013; } 100% { stroke: #eef1f5; stroke-opacity: .2; } }
+      @keyframes line { 0% { opacity: 0; } 3%, 92% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes blink { 50% { opacity: 0; } }
+      @keyframes pulse { 0% { opacity: 1; } 100% { opacity: .2; } }
+      @media (prefers-reduced-motion: reduce) {
+        .pkt { animation: none; }
+        .line, .node * { animation: none; opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="380" fill="#08090b" />
+    <rect width="1200" height="380" fill="url(#dots)" />
+    <rect width="1200" height="380" fill="url(#glow)" />
+
+    <!-- left: identity -->
+    <g class="mono" font-size="14" fill="#8a8f96">
+      <circle cx="62" cy="76" r="5" fill="#d4ff3f" />
+      <text x="78" y="81">available · Antananarivo, Madagascar · UTC+3</text>
+    </g>
+    <text class="sans" x="56" y="160" font-size="62" font-weight="700" letter-spacing="-2.4" fill="#eef1f5">I build AI that</text>
+    <text class="sans" x="56" y="226" font-size="62" font-weight="700" letter-spacing="-2.4" fill="#d4ff3f">actually works.<tspan class="cursor" fill="#d4ff3f">▍</tspan></text>
+    <text class="sans" x="58" y="282" font-size="20" fill="#b4b6b8">Fidiniaina Ratsimanohatra — Senior AI &amp; Automation Developer</text>
+    <text class="mono" x="58" y="318" font-size="14" fill="#8a8f96">agents · LLM pipelines · live transcription · n8n · web robots</text>
+
+    <!-- right: live run panel -->
+    <rect x="640" y="36" width="520" height="308" rx="18" fill="#0e1013" fill-opacity=".85" stroke="#eef1f5" stroke-opacity=".16" />
+    <g class="mono" font-size="12.5">
+      <circle class="live" cx="676" cy="66" r="4" fill="#d4ff3f" />
+      <text x="688" y="70" fill="#d4ff3f">live</text>
+      <text x="724" y="70" fill="#eef1f5">run/inbound-call</text>
+      <text x="1136" y="70" fill="#8a8f96" text-anchor="end">speech → llm → crm</text>
+    </g>
+    <line x1="660" y1="86" x2="1140" y2="86" stroke="#eef1f5" stroke-opacity=".1" />
+
+    <!-- graph -->
+    <path class="wire" d="M706 136 C 740 136 740 116 774 116" />
+    <path class="wire" d="M806 116 C 840 116 840 136 874 136" />
+    <path class="wire" d="M906 136 C 940 136 940 156 974 156" />
+    <path class="wire" d="M1006 156 C 1040 156 1040 136 1074 136" />
+    <path class="pkt p1" pathLength="200" d="M706 136 C 740 136 740 116 774 116" />
+    <path class="pkt p2" pathLength="200" d="M806 116 C 840 116 840 136 874 136" />
+    <path class="pkt p3" pathLength="200" d="M906 136 C 940 136 940 156 974 156" />
+    <path class="pkt p4" pathLength="200" d="M1006 156 C 1040 156 1040 136 1074 136" />
+    <g class="mono">
+      <g class="node n0"><circle class="ring" cx="690" cy="136" r="15" /><circle class="core" cx="690" cy="136" r="5.5" /><text class="lbl" x="690" y="170" text-anchor="middle">Call</text></g>
+      <g class="node n1"><circle class="ring" cx="790" cy="116" r="15" /><circle class="core" cx="790" cy="116" r="5.5" /><text class="lbl" x="790" y="150" text-anchor="middle">Speech</text></g>
+      <g class="node n2"><circle class="ring" cx="890" cy="136" r="15" /><circle class="core" cx="890" cy="136" r="5.5" /><text class="lbl" x="890" y="170" text-anchor="middle">LLM</text></g>
+      <g class="node n3"><circle class="ring" cx="990" cy="156" r="15" /><circle class="core" cx="990" cy="156" r="5.5" /><text class="lbl" x="990" y="190" text-anchor="middle">CRM</text></g>
+      <g class="node n4"><circle class="ring" cx="1090" cy="136" r="15" /><circle class="core" cx="1090" cy="136" r="5.5" /><text class="lbl" x="1090" y="170" text-anchor="middle">Ticket</text></g>
+    </g>
+    <line x1="660" y1="204" x2="1140" y2="204" stroke="#eef1f5" stroke-opacity=".1" />
+
+    <!-- trace -->
+    <g class="mono" font-size="12.5">
+      <g class="line l0"><text x="664" y="226" fill="#8a8f96">0.52s</text><circle cx="718" cy="222" r="3.5" fill="#d4ff3f" /><text x="732" y="226" fill="#8fb3ff">telephony.call</text><text x="866" y="226" fill="#b4b6b8">inbound call · 00:42</text></g>
+      <g class="line l1"><text x="664" y="246" fill="#8a8f96">1.42s</text><circle cx="718" cy="242" r="3.5" fill="#d4ff3f" /><text x="732" y="246" fill="#8fb3ff">stt.stream</text><text x="866" y="246" fill="#36e2ff">“leak under the sink, urgent”</text></g>
+      <g class="line l2"><text x="664" y="266" fill="#8a8f96">2.24s</text><circle cx="718" cy="262" r="3.5" fill="#d4ff3f" /><text x="732" y="266" fill="#8fb3ff">llm.classify</text><text x="866" y="266" fill="#b4b6b8">plumbing · priority P2 · 0.94</text></g>
+      <g class="line l3"><text x="664" y="286" fill="#8a8f96">2.88s</text><circle cx="718" cy="282" r="3.5" fill="#d4ff3f" /><text x="732" y="286" fill="#8fb3ff">crm.dispatch</text><text x="866" y="286" fill="#b4b6b8">3 tradespeople within 8 km</text></g>
+      <g class="line l4"><text x="664" y="306" fill="#8a8f96">3.44s</text><circle cx="718" cy="302" r="3.5" fill="#d4ff3f" /><text x="732" y="306" fill="#8fb3ff">ticket.create</text><text x="866" y="306" fill="#b4b6b8">ticket opened, tradesperson notified</text></g>
+      <g class="line l5"><text x="664" y="330" fill="#d4ff3f">✓ done · 3.4 s · zero manual entry</text></g>
+    </g>
+  </g>
+</svg>

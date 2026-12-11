@@ -46,8 +46,8 @@ void main(){
   vec3 col=vec3(.031,.035,.043);
   col+=vec3(.06,.07,.09)*f*f*1.4;
   vec3 signal=vec3(.83,1.,.25);
-  vec3 ember=vec3(1.,.42,.24);
-  col+=mix(signal,ember,smoothstep(.3,.8,w.y))*fil*(.35+.65*q.x);
+  vec3 pulse=vec3(.21,.89,1.);
+  col+=mix(signal,pulse,smoothstep(.3,.8,w.y))*fil*(.35+.65*q.x);
 
   // courbes de niveau : une topographie de l'espace latent
   float k=fract(f*9.);

@@ -375,7 +375,7 @@ onUnmounted(() => {
 }
 
 .run__line:not(.is-done) .run__detail {
-  color: var(--ember);
+  color: var(--pulse);
 }
 
 .run__caret {
@@ -384,7 +384,7 @@ onUnmounted(() => {
   height: 1.05em;
   margin-left: 2px;
   vertical-align: -0.15em;
-  background: var(--ember);
+  background: var(--pulse);
   animation: blink 0.9s steps(1) infinite;
 }
 

@@ -195,7 +195,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .nav__link:hover {
   color: var(--ink);
-  background: rgba(243, 242, 236, 0.06);
+  background: rgba(238, 241, 245, 0.06);
 }
 
 .nav__idx {

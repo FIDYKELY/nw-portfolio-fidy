@@ -17,16 +17,16 @@ animation représente toujours un flux (entrée → modèle → outil → sortie
 | Canevas surélevé | `--paper-2` | `#0e1013` |
 | Carte | `--card` | `#121519` |
 | Survol carte | `--raised` | `#1a1e24` |
-| Texte | `--ink` | `#f3f2ec` |
+| Texte | `--ink` | `#eef1f5` |
 | Texte secondaire | `--ink-2` | `#b4b6b8` |
 | Texte discret | `--ink-3` | `#8a8f96` |
-| Filet | `--line` | `rgba(243,242,236,.1)` |
+| Filet | `--line` | `rgba(238, 241, 245,.1)` |
 | Signal (en cours, succès, CTA) | `--signal` | `#d4ff3f` |
-| Braise (sortie modèle, jetons) | `--ember` | `#ff6a3d` |
+| Impulsion (sortie modèle, jetons) | `--pulse` | `#36e2ff` |
 | Brume (données, liens secondaires) | `--mist` | `#8fb3ff` |
 
 Le vert signal est réservé à ce qui est **vivant** : état en cours, bouton principal, nœud actif.
-La braise marque ce qu'un modèle produit. Jamais de dégradé violet, jamais de texte en dégradé.
+L'impulsion cyan marque ce qu'un modèle produit. Jamais de dégradé violet, jamais de texte en dégradé.
 
 ## Typographie
 

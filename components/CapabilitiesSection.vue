@@ -184,7 +184,7 @@ function spot(e: PointerEvent) {
   margin: 12px 12px 0;
   border-radius: calc(var(--r-xl) - 8px);
   background:
-    radial-gradient(circle at 1px 1px, rgba(243, 242, 236, 0.07) 1px, transparent 0) 0 0 / 18px 18px,
+    radial-gradient(circle at 1px 1px, rgba(238, 241, 245, 0.07) 1px, transparent 0) 0 0 / 18px 18px,
     var(--paper);
   border: 1px solid var(--line);
   overflow: hidden;
@@ -339,11 +339,11 @@ function spot(e: PointerEvent) {
 @keyframes word {
   0% {
     opacity: 0.15;
-    color: var(--ember);
+    color: var(--pulse);
   }
   4% {
     opacity: 1;
-    color: var(--ember);
+    color: var(--pulse);
   }
   12%,
   88% {
@@ -368,8 +368,8 @@ function spot(e: PointerEvent) {
 .d-voice__tag span:first-child {
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 106, 61, 0.14);
-  color: var(--ember);
+  background: rgba(54, 226, 255, 0.14);
+  color: var(--pulse);
 }
 
 .d-voice__tag span:last-child {

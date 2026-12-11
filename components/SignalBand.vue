@@ -62,7 +62,7 @@ import { bandWords } from '~/data/portfolio'
 }
 
 .band__row--ghost .band__node {
-  background: var(--ember);
+  background: var(--pulse);
   box-shadow: none;
 }
 </style>
